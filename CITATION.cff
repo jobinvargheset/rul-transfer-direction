@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the article below."
 title: "Code for: Which way does it transfer? Explaining and predicting direction-dependent zero-shot remaining-useful-life transfer between turbofan fleets"
+doi: 10.5281/zenodo.25555556
 type: software
 license: MIT
 version: "1.0.0"

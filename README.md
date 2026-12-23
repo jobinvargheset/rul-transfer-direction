@@ -1,5 +1,7 @@
 # Which way does it transfer? Explaining and predicting direction-dependent zero-shot remaining-useful-life transfer between turbofan fleets
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25555556.svg)](https://doi.org/10.5281/zenodo.25555556)
+
 Code, pre-specified design, deviation log, per-run predictions and result tables.
 Authors: Jobin Varghese (Villa College), Akhil V M (Amrita Vishwa Vidyapeetham), Anand Krishnan N (Jyothi Engineering College).
 
