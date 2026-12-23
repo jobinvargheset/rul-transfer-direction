@@ -64,10 +64,12 @@ def place_labels(ax, items, others, fs=7, color=TXT):
         boxes.append(best[2])
 
 
-# ------------------------------------------------------------------ Fig 1: domain map (MDS on MMD) + easier-direction arrows
+# ------------------------------------------------------------------ Fig 1: domains on a circle (MDS order) + easier-direction arrows
 def fig1():
+    """Domains sit on a circle in the angular order of a 2-D MDS of symmetric feature MMD, so neighbours are similar
+    domains but no two markers or labels can overlap. Arrows follow the easier direction (lower R-bar)."""
     from sklearn.manifold import MDS
-    R = Rbar("N1"); fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.4))
+    R = Rbar("N1"); fig, axs = plt.subplots(1, 2, figsize=(7.6, 3.6))
     for ax, doms, title, k in ((axs[0], C, "C-MAPSS", 6), (axs[1], N, "N-CMAPSS", 14)):
         D = np.zeros((len(doms), len(doms)))
         for i, a in enumerate(doms):
@@ -75,23 +77,26 @@ def fig1():
                 if i != j: D[i, j] = np.mean([hp[(hp.src == a) & (hp.tgt == b)].D2.iloc[0], hp[(hp.src == b) & (hp.tgt == a)].D2.iloc[0]])
         try: mds = MDS(n_components=2, metric="precomputed", random_state=0, n_init=8, init="random")
         except TypeError: mds = MDS(n_components=2, dissimilarity="precomputed", random_state=0, n_init=8)
-        xy = mds.fit_transform(np.sqrt(D))
-        P = {d: xy[i] for i, d in enumerate(doms)}
+        xy = mds.fit_transform(np.sqrt(D)); xy -= xy.mean(0)
+        order = np.argsort(np.arctan2(xy[:, 1], xy[:, 0]))
+        ang = {doms[o]: np.pi / 2 - 2 * np.pi * r / len(doms) for r, o in enumerate(order)}
+        P = {d: np.array([np.cos(a), np.sin(a)]) for d, a in ang.items()}
         pairs = sorted(((abs(R[(a, b)] - R[(b, a)]), a, b) for a, b in itertools.combinations(doms, 2)), reverse=True)[:k]
         amax = max(p[0] for p in pairs)
-        for absA, a, b in pairs:
+        for absA, a, b in sorted(pairs):
             s, t = (a, b) if R[(a, b)] < R[(b, a)] else (b, a)          # arrow along the easier direction s -> t
-            ax.annotate("", xy=P[t], xytext=P[s], arrowprops=dict(arrowstyle="-|>", color=SEQ(0.35 + 0.65 * absA / amax),
-                        lw=0.8 + 2.2 * absA / amax, shrinkA=7, shrinkB=7, mutation_scale=9))
+            ax.annotate("", xy=P[t], xytext=P[s], zorder=2, arrowprops=dict(arrowstyle="-|>", color=SEQ(0.35 + 0.65 * absA / amax),
+                        lw=0.8 + 2.2 * absA / amax, shrinkA=8, shrinkB=8, mutation_scale=10, connectionstyle="arc3,rad=0.12"))
         for d in doms:
-            ax.scatter(*P[d], marker="s", s=42, color=BCOL(d), edgecolor="white", linewidth=1.5, zorder=3)
-        ax.margins(0.18); place_labels(ax, [(d, P[d]) for d in doms], [P[d] for d in doms])
+            ax.scatter(*P[d], marker="s", s=48, color=BCOL(d), edgecolor="white", linewidth=1.5, zorder=3)
+            u = P[d] / np.linalg.norm(P[d]); ha = "left" if u[0] > 0.3 else "right" if u[0] < -0.3 else "center"
+            ax.annotate(d, P[d], xytext=(13 * u[0], 11 * u[1] - 3), textcoords="offset points", ha=ha, fontsize=7.5, color=TXT, zorder=5)
+        ax.set_xlim(-1.6, 1.6); ax.set_ylim(-1.3, 1.3); ax.set_aspect("equal")
         ax.set_title(f"{title}: {k} most asymmetric pairs", loc="left"); ax.set_xticks([]); ax.set_yticks([])
         for sp in ax.spines.values(): sp.set_visible(False)
-        ax.margins(0.18)
-    sm = plt.cm.ScalarMappable(cmap=SEQ, norm=plt.Normalize(0, 1)); cb = fig.colorbar(sm, ax=axs, shrink=0.6, pad=0.02)
+    sm = plt.cm.ScalarMappable(cmap=SEQ, norm=plt.Normalize(0, 1)); cb = fig.colorbar(sm, ax=axs, shrink=0.6, pad=0.05)
     cb.set_label("|A| relative to the largest in panel"); cb.outline.set_visible(False)
-    note(fig, 0.01, -0.02, "Positions: 2-D MDS of symmetric feature MMD (N1 space). Arrow: the easier transfer direction (lower R̄, mean of LightGBM and CNN).",
+    note(fig, 0.01, -0.02, "Order around the circle: angle in a 2-D MDS of symmetric feature MMD (N1 space). Arrow: the easier transfer direction (lower R̄).",
              fontsize=6.5, color=TXT2)
     save(fig, "fig1_domain_map")
 
