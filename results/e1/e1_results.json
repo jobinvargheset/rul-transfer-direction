@@ -1,0 +1,34 @@
+{
+ "per_model": [
+  {
+   "model": "M1",
+   "n_pairs": 36,
+   "mean_R_C_to_N": 0.807,
+   "mean_R_N_to_C": 1.116,
+   "mean_A": -0.31,
+   "share_A_pos": 0.056,
+   "wilcoxon_p_meanA": 2.0372681319713593e-10,
+   "within_C_meanR": 0.805,
+   "within_N_meanR": 0.103
+  },
+  {
+   "model": "M2",
+   "n_pairs": 36,
+   "mean_R_C_to_N": 0.969,
+   "mean_R_N_to_C": 1.265,
+   "mean_A": -0.296,
+   "share_A_pos": 0.083,
+   "wilcoxon_p_meanA": 1.6007106751203537e-09,
+   "within_C_meanR": 0.868,
+   "within_N_meanR": 0.006
+  }
+ ],
+ "signflip_cross": {
+  "T": 9.85,
+  "p": 9.999000099990002e-05
+ },
+ "within_block_rank_agreement": {
+  "M1": 0.569,
+  "M2": 0.734
+ }
+}

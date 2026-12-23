@@ -1,0 +1,813 @@
+{
+ "FD001": {
+  "file": "train_FD001.txt",
+  "n_units": 100,
+  "rows": 20631,
+  "life_range": [
+   128,
+   362
+  ],
+  "n_conditions_approx": 1
+ },
+ "FD002": {
+  "file": "train_FD002.txt",
+  "n_units": 260,
+  "rows": 53759,
+  "life_range": [
+   128,
+   378
+  ],
+  "n_conditions_approx": 6
+ },
+ "FD003": {
+  "file": "train_FD003.txt",
+  "n_units": 100,
+  "rows": 24720,
+  "life_range": [
+   145,
+   525
+  ],
+  "n_conditions_approx": 1
+ },
+ "FD004": {
+  "file": "train_FD004.txt",
+  "n_units": 249,
+  "rows": 61249,
+  "life_range": [
+   128,
+   543
+  ],
+  "n_conditions_approx": 6
+ },
+ "DS01": {
+  "file": "N-CMAPSS_DS01-005.h5",
+  "size_bytes": 2873351432,
+  "A_var": [
+   "unit",
+   "cycle",
+   "Fc",
+   "hs"
+  ],
+  "W_var": [
+   "alt",
+   "Mach",
+   "TRA",
+   "T2"
+  ],
+  "X_s_var": [
+   "T24",
+   "T30",
+   "T48",
+   "T50",
+   "P15",
+   "P2",
+   "P21",
+   "P24",
+   "Ps30",
+   "P40",
+   "P50",
+   "Nf",
+   "Nc",
+   "Wf"
+  ],
+  "T_var": [
+   "fan_eff_mod",
+   "fan_flow_mod",
+   "LPC_eff_mod",
+   "LPC_flow_mod",
+   "HPC_eff_mod",
+   "HPC_flow_mod",
+   "HPT_eff_mod",
+   "HPT_flow_mod",
+   "LPT_eff_mod",
+   "LPT_flow_mod"
+  ],
+  "health_param_mean_abs_change": {
+   "fan_eff_mod": 0.0,
+   "fan_flow_mod": 0.0,
+   "LPC_eff_mod": 0.0,
+   "LPC_flow_mod": 0.0,
+   "HPC_eff_mod": 0.0,
+   "HPC_flow_mod": 0.0,
+   "HPT_eff_mod": 0.01653,
+   "HPT_flow_mod": 0.0,
+   "LPT_eff_mod": 0.0,
+   "LPT_flow_mod": 0.0
+  },
+  "degrading_health_params": [
+   "HPT_eff_mod"
+  ],
+  "n_dev": 6,
+  "n_test": 4,
+  "flights_total": 894,
+  "life_range": [
+   75,
+   100
+  ],
+  "flight_classes": [
+   1,
+   2,
+   3
+  ],
+  "rul_at_first_flight": [
+   74.0,
+   79.0,
+   81.0,
+   88.0,
+   89.0,
+   93.0,
+   94.0,
+   99.0
+  ]
+ },
+ "DS02": {
+  "file": "N-CMAPSS_DS02-006.h5",
+  "size_bytes": 2450472504,
+  "A_var": [
+   "unit",
+   "cycle",
+   "Fc",
+   "hs"
+  ],
+  "W_var": [
+   "alt",
+   "Mach",
+   "TRA",
+   "T2"
+  ],
+  "X_s_var": [
+   "T24",
+   "T30",
+   "T48",
+   "T50",
+   "P15",
+   "P2",
+   "P21",
+   "P24",
+   "Ps30",
+   "P40",
+   "P50",
+   "Nf",
+   "Nc",
+   "Wf"
+  ],
+  "T_var": [
+   "fan_eff_mod",
+   "fan_flow_mod",
+   "LPC_eff_mod",
+   "LPC_flow_mod",
+   "HPC_eff_mod",
+   "HPC_flow_mod",
+   "HPT_eff_mod",
+   "HPT_flow_mod",
+   "LPT_eff_mod",
+   "LPT_flow_mod"
+  ],
+  "health_param_mean_abs_change": {
+   "fan_eff_mod": 0.0,
+   "fan_flow_mod": 0.0,
+   "LPC_eff_mod": 0.0,
+   "LPC_flow_mod": 0.0,
+   "HPC_eff_mod": 0.0,
+   "HPC_flow_mod": 0.0,
+   "HPT_eff_mod": 0.0116,
+   "HPT_flow_mod": 0.0,
+   "LPT_eff_mod": 0.00773,
+   "LPT_flow_mod": 0.00848
+  },
+  "degrading_health_params": [
+   "HPT_eff_mod",
+   "LPT_eff_mod",
+   "LPT_flow_mod"
+  ],
+  "n_dev": 6,
+  "n_test": 3,
+  "flights_total": 648,
+  "life_range": [
+   59,
+   89
+  ],
+  "flight_classes": [
+   1,
+   2,
+   3
+  ],
+  "rul_at_first_flight": [
+   58.0,
+   62.0,
+   65.0,
+   66.0,
+   70.0,
+   74.0,
+   75.0,
+   81.0,
+   88.0
+  ]
+ },
+ "DS03": {
+  "file": "N-CMAPSS_DS03-012.h5",
+  "size_bytes": 3693395776,
+  "A_var": [
+   "unit",
+   "cycle",
+   "Fc",
+   "hs"
+  ],
+  "W_var": [
+   "alt",
+   "Mach",
+   "TRA",
+   "T2"
+  ],
+  "X_s_var": [
+   "T24",
+   "T30",
+   "T48",
+   "T50",
+   "P15",
+   "P2",
+   "P21",
+   "P24",
+   "Ps30",
+   "P40",
+   "P50",
+   "Nf",
+   "Nc",
+   "Wf"
+  ],
+  "T_var": [
+   "fan_eff_mod",
+   "fan_flow_mod",
+   "LPC_eff_mod",
+   "LPC_flow_mod",
+   "HPC_eff_mod",
+   "HPC_flow_mod",
+   "HPT_eff_mod",
+   "HPT_flow_mod",
+   "LPT_eff_mod",
+   "LPT_flow_mod"
+  ],
+  "health_param_mean_abs_change": {
+   "fan_eff_mod": 0.0,
+   "fan_flow_mod": 0.0,
+   "LPC_eff_mod": 0.0,
+   "LPC_flow_mod": 0.0,
+   "HPC_eff_mod": 0.0,
+   "HPC_flow_mod": 0.0,
+   "HPT_eff_mod": 0.0075,
+   "HPT_flow_mod": 0.0,
+   "LPT_eff_mod": 0.01006,
+   "LPT_flow_mod": 0.01503
+  },
+  "degrading_health_params": [
+   "HPT_eff_mod",
+   "LPT_eff_mod",
+   "LPT_flow_mod"
+  ],
+  "n_dev": 9,
+  "n_test": 6,
+  "flights_total": 1101,
+  "life_range": [
+   59,
+   93
+  ],
+  "flight_classes": [
+   1,
+   2,
+   3
+  ],
+  "rul_at_first_flight": [
+   58.0,
+   59.0,
+   62.0,
+   65.0,
+   66.0,
+   70.0,
+   71.0,
+   72.0,
+   75.0,
+   76.0,
+   79.0,
+   83.0,
+   92.0
+  ]
+ },
+ "DS04": {
+  "file": "N-CMAPSS_DS04.h5",
+  "size_bytes": 3752493952,
+  "A_var": [
+   "unit",
+   "cycle",
+   "Fc",
+   "hs"
+  ],
+  "W_var": [
+   "alt",
+   "Mach",
+   "TRA",
+   "T2"
+  ],
+  "X_s_var": [
+   "T24",
+   "T30",
+   "T48",
+   "T50",
+   "P15",
+   "P2",
+   "P21",
+   "P24",
+   "Ps30",
+   "P40",
+   "P50",
+   "Nf",
+   "Nc",
+   "Wf"
+  ],
+  "T_var": [
+   "fan_eff_mod",
+   "fan_flow_mod",
+   "LPC_eff_mod",
+   "LPC_flow_mod",
+   "HPC_eff_mod",
+   "HPC_flow_mod",
+   "HPT_eff_mod",
+   "HPT_flow_mod",
+   "LPT_eff_mod",
+   "LPT_flow_mod"
+  ],
+  "health_param_mean_abs_change": {
+   "fan_eff_mod": 0.07641,
+   "fan_flow_mod": 0.05336,
+   "LPC_eff_mod": 0.0,
+   "LPC_flow_mod": 0.0,
+   "HPC_eff_mod": 0.0,
+   "HPC_flow_mod": 0.0,
+   "HPT_eff_mod": 0.0,
+   "HPT_flow_mod": 0.0,
+   "LPT_eff_mod": 0.0,
+   "LPT_flow_mod": 0.0
+  },
+  "degrading_health_params": [
+   "fan_eff_mod",
+   "fan_flow_mod"
+  ],
+  "n_dev": 6,
+  "n_test": 4,
+  "flights_total": 856,
+  "life_range": [
+   69,
+   100
+  ],
+  "flight_classes": [
+   2,
+   3
+  ],
+  "rul_at_first_flight": [
+   68.0,
+   72.0,
+   82.0,
+   84.0,
+   86.0,
+   98.0,
+   99.0
+  ]
+ },
+ "DS05": {
+  "file": "N-CMAPSS_DS05.h5",
+  "size_bytes": 2599166216,
+  "A_var": [
+   "unit",
+   "cycle",
+   "Fc",
+   "hs"
+  ],
+  "W_var": [
+   "alt",
+   "Mach",
+   "TRA",
+   "T2"
+  ],
+  "X_s_var": [
+   "T24",
+   "T30",
+   "T48",
+   "T50",
+   "P15",
+   "P2",
+   "P21",
+   "P24",
+   "Ps30",
+   "P40",
+   "P50",
+   "Nf",
+   "Nc",
+   "Wf"
+  ],
+  "T_var": [
+   "fan_eff_mod",
+   "fan_flow_mod",
+   "LPC_eff_mod",
+   "LPC_flow_mod",
+   "HPC_eff_mod",
+   "HPC_flow_mod",
+   "HPT_eff_mod",
+   "HPT_flow_mod",
+   "LPT_eff_mod",
+   "LPT_flow_mod"
+  ],
+  "health_param_mean_abs_change": {
+   "fan_eff_mod": 0.0,
+   "fan_flow_mod": 0.0,
+   "LPC_eff_mod": 0.0,
+   "LPC_flow_mod": 0.0,
+   "HPC_eff_mod": 0.01902,
+   "HPC_flow_mod": 0.0337,
+   "HPT_eff_mod": 0.0,
+   "HPT_flow_mod": 0.0,
+   "LPT_eff_mod": 0.0,
+   "LPT_flow_mod": 0.0
+  },
+  "degrading_health_params": [
+   "HPC_eff_mod",
+   "HPC_flow_mod"
+  ],
+  "n_dev": 6,
+  "n_test": 4,
+  "flights_total": 818,
+  "life_range": [
+   65,
+   100
+  ],
+  "flight_classes": [
+   1,
+   2,
+   3
+  ],
+  "rul_at_first_flight": [
+   64.0,
+   66.0,
+   68.0,
+   79.0,
+   81.0,
+   84.0,
+   90.0,
+   98.0,
+   99.0
+  ]
+ },
+ "DS06": {
+  "file": "N-CMAPSS_DS06.h5",
+  "size_bytes": 2549159720,
+  "A_var": [
+   "unit",
+   "cycle",
+   "Fc",
+   "hs"
+  ],
+  "W_var": [
+   "alt",
+   "Mach",
+   "TRA",
+   "T2"
+  ],
+  "X_s_var": [
+   "T24",
+   "T30",
+   "T48",
+   "T50",
+   "P15",
+   "P2",
+   "P21",
+   "P24",
+   "Ps30",
+   "P40",
+   "P50",
+   "Nf",
+   "Nc",
+   "Wf"
+  ],
+  "T_var": [
+   "fan_eff_mod",
+   "fan_flow_mod",
+   "LPC_eff_mod",
+   "LPC_flow_mod",
+   "HPC_eff_mod",
+   "HPC_flow_mod",
+   "HPT_eff_mod",
+   "HPT_flow_mod",
+   "LPT_eff_mod",
+   "LPT_flow_mod"
+  ],
+  "health_param_mean_abs_change": {
+   "fan_eff_mod": 0.0,
+   "fan_flow_mod": 0.0,
+   "LPC_eff_mod": 0.03159,
+   "LPC_flow_mod": 0.0373,
+   "HPC_eff_mod": 0.01705,
+   "HPC_flow_mod": 0.02974,
+   "HPT_eff_mod": 0.0,
+   "HPT_flow_mod": 0.0,
+   "LPT_eff_mod": 0.0,
+   "LPT_flow_mod": 0.0
+  },
+  "degrading_health_params": [
+   "LPC_eff_mod",
+   "LPC_flow_mod",
+   "HPC_eff_mod",
+   "HPC_flow_mod"
+  ],
+  "n_dev": 6,
+  "n_test": 4,
+  "flights_total": 797,
+  "life_range": [
+   65,
+   99
+  ],
+  "flight_classes": [
+   1,
+   2,
+   3
+  ],
+  "rul_at_first_flight": [
+   64.0,
+   67.0,
+   68.0,
+   77.0,
+   79.0,
+   81.0,
+   86.0,
+   90.0,
+   98.0
+  ]
+ },
+ "DS07": {
+  "file": "N-CMAPSS_DS07.h5",
+  "size_bytes": 2714714776,
+  "A_var": [
+   "unit",
+   "cycle",
+   "Fc",
+   "hs"
+  ],
+  "W_var": [
+   "alt",
+   "Mach",
+   "TRA",
+   "T2"
+  ],
+  "X_s_var": [
+   "T24",
+   "T30",
+   "T48",
+   "T50",
+   "P15",
+   "P2",
+   "P21",
+   "P24",
+   "Ps30",
+   "P40",
+   "P50",
+   "Nf",
+   "Nc",
+   "Wf"
+  ],
+  "T_var": [
+   "fan_eff_mod",
+   "fan_flow_mod",
+   "LPC_eff_mod",
+   "LPC_flow_mod",
+   "HPC_eff_mod",
+   "HPC_flow_mod",
+   "HPT_eff_mod",
+   "HPT_flow_mod",
+   "LPT_eff_mod",
+   "LPT_flow_mod"
+  ],
+  "health_param_mean_abs_change": {
+   "fan_eff_mod": 0.0,
+   "fan_flow_mod": 0.0,
+   "LPC_eff_mod": 0.0,
+   "LPC_flow_mod": 0.0,
+   "HPC_eff_mod": 0.0,
+   "HPC_flow_mod": 0.0,
+   "HPT_eff_mod": 0.0,
+   "HPT_flow_mod": 0.0,
+   "LPT_eff_mod": 0.02089,
+   "LPT_flow_mod": 0.02537
+  },
+  "degrading_health_params": [
+   "LPT_eff_mod",
+   "LPT_flow_mod"
+  ],
+  "n_dev": 6,
+  "n_test": 4,
+  "flights_total": 812,
+  "life_range": [
+   67,
+   96
+  ],
+  "flight_classes": [
+   1,
+   2,
+   3
+  ],
+  "rul_at_first_flight": [
+   66.0,
+   73.0,
+   77.0,
+   78.0,
+   82.0,
+   84.0,
+   86.0,
+   95.0
+  ]
+ },
+ "DS08a": {
+  "file": "N-CMAPSS_DS08a-009.h5",
+  "size_bytes": 3236762200,
+  "A_var": [
+   "unit",
+   "cycle",
+   "Fc",
+   "hs"
+  ],
+  "W_var": [
+   "alt",
+   "Mach",
+   "TRA",
+   "T2"
+  ],
+  "X_s_var": [
+   "T24",
+   "T30",
+   "T48",
+   "T50",
+   "P15",
+   "P2",
+   "P21",
+   "P24",
+   "Ps30",
+   "P40",
+   "P50",
+   "Nf",
+   "Nc",
+   "Wf"
+  ],
+  "T_var": [
+   "fan_eff_mod",
+   "fan_flow_mod",
+   "LPC_eff_mod",
+   "LPC_flow_mod",
+   "HPC_eff_mod",
+   "HPC_flow_mod",
+   "HPT_eff_mod",
+   "HPT_flow_mod",
+   "LPT_eff_mod",
+   "LPT_flow_mod"
+  ],
+  "health_param_mean_abs_change": {
+   "fan_eff_mod": 0.00902,
+   "fan_flow_mod": 0.0163,
+   "LPC_eff_mod": 0.0134,
+   "LPC_flow_mod": 0.01629,
+   "HPC_eff_mod": 0.00713,
+   "HPC_flow_mod": 0.01287,
+   "HPT_eff_mod": 0.00691,
+   "HPT_flow_mod": 0.01326,
+   "LPT_eff_mod": 0.00806,
+   "LPT_flow_mod": 0.01336
+  },
+  "degrading_health_params": [
+   "fan_eff_mod",
+   "fan_flow_mod",
+   "LPC_eff_mod",
+   "LPC_flow_mod",
+   "HPC_eff_mod",
+   "HPC_flow_mod",
+   "HPT_eff_mod",
+   "HPT_flow_mod",
+   "LPT_eff_mod",
+   "LPT_flow_mod"
+  ],
+  "n_dev": 9,
+  "n_test": 6,
+  "flights_total": 994,
+  "life_range": [
+   51,
+   95
+  ],
+  "flight_classes": [
+   1,
+   2,
+   3
+  ],
+  "rul_at_first_flight": [
+   50.0,
+   55.0,
+   57.0,
+   58.0,
+   59.0,
+   64.0,
+   67.0,
+   70.0,
+   71.0,
+   74.0,
+   77.0,
+   94.0
+  ]
+ },
+ "DS08c": {
+  "file": "N-CMAPSS_DS08c-008.h5",
+  "size_bytes": 2413078176,
+  "A_var": [
+   "unit",
+   "cycle",
+   "Fc",
+   "hs"
+  ],
+  "W_var": [
+   "alt",
+   "Mach",
+   "TRA",
+   "T2"
+  ],
+  "X_s_var": [
+   "T24",
+   "T30",
+   "T48",
+   "T50",
+   "P15",
+   "P2",
+   "P21",
+   "P24",
+   "Ps30",
+   "P40",
+   "P50",
+   "Nf",
+   "Nc",
+   "Wf"
+  ],
+  "T_var": [
+   "fan_eff_mod",
+   "fan_flow_mod",
+   "LPC_eff_mod",
+   "LPC_flow_mod",
+   "HPC_eff_mod",
+   "HPC_flow_mod",
+   "HPT_eff_mod",
+   "HPT_flow_mod",
+   "LPT_eff_mod",
+   "LPT_flow_mod"
+  ],
+  "health_param_mean_abs_change": {
+   "fan_eff_mod": 0.00934,
+   "fan_flow_mod": 0.01126,
+   "LPC_eff_mod": 0.0086,
+   "LPC_flow_mod": 0.0095,
+   "HPC_eff_mod": 0.00635,
+   "HPC_flow_mod": 0.00878,
+   "HPT_eff_mod": 0.00683,
+   "HPT_flow_mod": 0.00754,
+   "LPT_eff_mod": 0.00804,
+   "LPT_flow_mod": 0.00757
+  },
+  "degrading_health_params": [
+   "fan_eff_mod",
+   "fan_flow_mod",
+   "LPC_eff_mod",
+   "LPC_flow_mod",
+   "HPC_eff_mod",
+   "HPC_flow_mod",
+   "HPT_eff_mod",
+   "HPT_flow_mod",
+   "LPT_eff_mod",
+   "LPT_flow_mod"
+  ],
+  "n_dev": 6,
+  "n_test": 4,
+  "flights_total": 553,
+  "life_range": [
+   48,
+   62
+  ],
+  "flight_classes": [
+   2,
+   3
+  ],
+  "rul_at_first_flight": [
+   47.0,
+   49.0,
+   51.0,
+   52.0,
+   53.0,
+   58.0,
+   59.0,
+   61.0
+  ]
+ },
+ "DS08d": {
+  "excluded_by_design": true,
+  "present": true,
+  "opens": "does not open: OSError('Unable to synchronously open file (truncated file: eof = 2885034848, sblock->base_addr = 0, stored_eof = 2885034880)')"
+ }
+}

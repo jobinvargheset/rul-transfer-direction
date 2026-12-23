@@ -1,0 +1,1 @@
+{"job": {"kind": "cv", "dom": "FD004", "model": "M1", "seed": 1, "cost": 1}, "info": {"fold0": {"iters": 869}, "fold1": {"iters": 773}, "fold2": {"iters": 753}, "fold3": {"iters": 1287}, "fold4": {"iters": 871}}, "seconds": 96.53}

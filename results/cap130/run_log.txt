@@ -1,0 +1,40 @@
+[      1s] prepared FD001 {'file': 'train_FD001.txt', 'n_units': 100, 'rows': 20631, 'life_range': [128, 362], 'n_conditions_approx': 1}
+[      2s] prepared FD002 {'file': 'train_FD002.txt', 'n_units': 260, 'rows': 53759, 'life_range': [128, 378], 'n_conditions_approx': 6}
+[      3s] prepared FD003 {'file': 'train_FD003.txt', 'n_units': 100, 'rows': 24720, 'life_range': [145, 525], 'n_conditions_approx': 1}
+[      4s] prepared FD004 {'file': 'train_FD004.txt', 'n_units': 249, 'rows': 61249, 'life_range': [128, 543], 'n_conditions_approx': 6}
+[      4s] prepared DS01 {'n_dev': None, 'n_test': None, 'life_range': None, 'flight_classes': None, 'degrading_health_params': None, 'missing': True, 'error': None}
+[      4s] prepared DS02 {'n_dev': None, 'n_test': None, 'life_range': None, 'flight_classes': None, 'degrading_health_params': None, 'missing': True, 'error': None}
+[      5s] prepared DS03 {'n_dev': None, 'n_test': None, 'life_range': None, 'flight_classes': None, 'degrading_health_params': None, 'missing': True, 'error': None}
+[      5s] prepared DS04 {'n_dev': None, 'n_test': None, 'life_range': None, 'flight_classes': None, 'degrading_health_params': None, 'missing': True, 'error': None}
+[      5s] prepared DS05 {'n_dev': None, 'n_test': None, 'life_range': None, 'flight_classes': None, 'degrading_health_params': None, 'missing': True, 'error': None}
+[      5s] prepared DS06 {'n_dev': None, 'n_test': None, 'life_range': None, 'flight_classes': None, 'degrading_health_params': None, 'missing': True, 'error': None}
+[      5s] prepared DS07 {'n_dev': None, 'n_test': None, 'life_range': None, 'flight_classes': None, 'degrading_health_params': None, 'missing': True, 'error': None}
+[      5s] prepared DS08a {'n_dev': None, 'n_test': None, 'life_range': None, 'flight_classes': None, 'degrading_health_params': None, 'missing': True, 'error': None}
+[      5s] prepared DS08c {'n_dev': None, 'n_test': None, 'life_range': None, 'flight_classes': None, 'degrading_health_params': None, 'missing': True, 'error': None}
+[      5s] excluded DS08d {'excluded_by_design': True, 'present': False, 'opens': None}
+[      0s] resume: copied 0 finished jobs
+[      1s] planned 80 jobs over 4 domains: ['FD001', 'FD002', 'FD003', 'FD004']
+[      0s] work: 80 of 80 jobs to do, 4 processes
+[    377s] 25 done; last tr_FD003_M1_N1_s2 18s
+[    943s] 42 done; last cv_FD001_M2_N1_s0 431s
+[   1087s] 44 done; last cv_FD001_M2_N1_s1 495s
+[   1422s] 48 done; last cv_FD001_M2_N1_s3 503s
+[   1422s] 50 done; last cv_FD001_M2_N1_s4 431s
+[   1764s] 52 done; last cv_FD002_M2_N1_s0 664s
+[   2049s] 54 done; last cv_FD002_M2_N1_s1 657s
+[   2357s] 56 done; last cv_FD002_M2_N1_s2 864s
+[   2450s] 58 done; last cv_FD002_M2_N1_s3 687s
+[   2749s] 60 done; last cv_FD002_M2_N1_s4 727s
+[   2749s] 62 done; last cv_FD003_M2_N1_s0 441s
+[   2843s] 64 done; last cv_FD003_M2_N1_s1 393s
+[   3064s] 66 done; last cv_FD003_M2_N1_s2 495s
+[   3280s] 68 done; last cv_FD003_M2_N1_s3 531s
+[   3345s] 70 done; last cv_FD003_M2_N1_s4 404s
+[   3986s] 72 done; last cv_FD004_M2_N1_s0 922s
+[   4206s] 74 done; last cv_FD004_M2_N1_s1 885s
+[   4206s] 75 done; last tr_FD004_M2_N1_s2 213s
+[   4412s] 76 done; last cv_FD004_M2_N1_s2 920s
+[   4412s] 78 done; last cv_FD004_M2_N1_s3 625s
+[   4736s] 80 done; last cv_FD004_M2_N1_s4 648s
+[   4737s] work finished: 0 jobs left
+[      1s] collect: 280 rows; 48 pair cells; R not NaN: 48

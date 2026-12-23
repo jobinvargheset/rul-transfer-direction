@@ -1,0 +1,14 @@
+{
+  "id": "jobinvarghese1/rtd-pilot-rul-transfer-direction",
+  "title": "RTD pilot RUL transfer direction",
+  "code_file": "rtd_pilot.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["bishals098/nasa-cmapss-2-engine-degradation", "jobinvarghese1/cmapss-fd001-fd004-transfer"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

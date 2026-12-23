@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "Code for: Which way does it transfer? Explaining and predicting direction-dependent zero-shot remaining-useful-life transfer between turbofan fleets"
+type: software
+license: MIT
+version: "1.0.0"
+authors:
+  - family-names: "Varghese"
+    given-names: "Jobin"
+    orcid: "https://orcid.org/0000-0001-6770-6014"
+    affiliation: "Villa College"
+  - family-names: "V M"
+    given-names: "Akhil"
+    affiliation: "Amrita Vishwa Vidyapeetham"
+  - family-names: "Krishnan N"
+    given-names: "Anand"
+    affiliation: "Jyothi Engineering College"
+repository-code: "https://github.com/jobinvargheset/rul-transfer-direction"
+keywords:
+  - "remaining useful life"
+  - "zero-shot transfer"
+  - "domain shift"
+  - "transferability"
+  - "C-MAPSS"
+  - "N-CMAPSS"
+  - "prognostics"
+preferred-citation:
+  type: article
+  title: "Which way does it transfer? Explaining and predicting direction-dependent zero-shot remaining-useful-life transfer between turbofan fleets"
+  authors:
+    - family-names: "Varghese"
+      given-names: "Jobin"
+      orcid: "https://orcid.org/0000-0001-6770-6014"
+      affiliation: "Villa College"
+    - family-names: "V M"
+      given-names: "Akhil"
+      affiliation: "Amrita Vishwa Vidyapeetham"
+    - family-names: "Krishnan N"
+      given-names: "Anand"
+      affiliation: "Jyothi Engineering College"
+  status: submitted

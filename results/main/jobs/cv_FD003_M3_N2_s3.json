@@ -1,0 +1,1 @@
+{"job": {"kind": "cv", "dom": "FD003", "model": "M3", "norm": "N2", "seed": 3, "fam": "cmapss", "cost": 3}, "info": {"fold0": {"epochs": 28, "params": 6561}, "fold1": {"epochs": 18, "params": 6561}, "fold2": {"epochs": 16, "params": 6561}, "fold3": {"epochs": 34, "params": 6561}, "fold4": {"epochs": 29, "params": 6561}}, "seconds": 245.25}

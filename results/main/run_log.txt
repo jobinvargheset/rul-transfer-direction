@@ -1,0 +1,108 @@
+[      1s] prepared FD001 {'file': 'train_FD001.txt', 'n_units': 100, 'rows': 20631, 'life_range': [128, 362], 'n_conditions_approx': 1}
+[      1s] prepared FD002 {'file': 'train_FD002.txt', 'n_units': 260, 'rows': 53759, 'life_range': [128, 378], 'n_conditions_approx': 6}
+[      2s] prepared FD003 {'file': 'train_FD003.txt', 'n_units': 100, 'rows': 24720, 'life_range': [145, 525], 'n_conditions_approx': 1}
+[      3s] prepared FD004 {'file': 'train_FD004.txt', 'n_units': 249, 'rows': 61249, 'life_range': [128, 543], 'n_conditions_approx': 6}
+[     13s] prepared DS01 {'n_dev': 6, 'n_test': 4, 'life_range': [75, 100], 'flight_classes': [1, 2, 3], 'degrading_health_params': ['HPT_eff_mod'], 'missing': None, 'error': None}
+[     23s] prepared DS02 {'n_dev': 6, 'n_test': 3, 'life_range': [59, 89], 'flight_classes': [1, 2, 3], 'degrading_health_params': ['HPT_eff_mod', 'LPT_eff_mod', 'LPT_flow_mod'], 'missing': None, 'error': None}
+[     36s] prepared DS03 {'n_dev': 9, 'n_test': 6, 'life_range': [59, 93], 'flight_classes': [1, 2, 3], 'degrading_health_params': ['HPT_eff_mod', 'LPT_eff_mod', 'LPT_flow_mod'], 'missing': None, 'error': None}
+[     51s] prepared DS04 {'n_dev': 6, 'n_test': 4, 'life_range': [69, 100], 'flight_classes': [2, 3], 'degrading_health_params': ['fan_eff_mod', 'fan_flow_mod'], 'missing': None, 'error': None}
+[     61s] prepared DS05 {'n_dev': 6, 'n_test': 4, 'life_range': [65, 100], 'flight_classes': [1, 2, 3], 'degrading_health_params': ['HPC_eff_mod', 'HPC_flow_mod'], 'missing': None, 'error': None}
+[     71s] prepared DS06 {'n_dev': 6, 'n_test': 4, 'life_range': [65, 99], 'flight_classes': [1, 2, 3], 'degrading_health_params': ['LPC_eff_mod', 'LPC_flow_mod', 'HPC_eff_mod', 'HPC_flow_mod'], 'missing': None, 'error': None}
+[     82s] prepared DS07 {'n_dev': 6, 'n_test': 4, 'life_range': [67, 96], 'flight_classes': [1, 2, 3], 'degrading_health_params': ['LPT_eff_mod', 'LPT_flow_mod'], 'missing': None, 'error': None}
+[     93s] prepared DS08a {'n_dev': 9, 'n_test': 6, 'life_range': [51, 95], 'flight_classes': [1, 2, 3], 'degrading_health_params': ['fan_eff_mod', 'fan_flow_mod', 'LPC_eff_mod', 'LPC_flow_mod', 'HPC_eff_mod', 'HPC_flow_mod', 'HPT_eff_mod', 'HPT_flow_mod', 'LPT_eff_mod', 'LPT_flow_mod'], 'missing': None, 'error': None}
+[    103s] prepared DS08c {'n_dev': 6, 'n_test': 4, 'life_range': [48, 62], 'flight_classes': [2, 3], 'degrading_health_params': ['fan_eff_mod', 'fan_flow_mod', 'LPC_eff_mod', 'LPC_flow_mod', 'HPC_eff_mod', 'HPC_flow_mod', 'HPT_eff_mod', 'HPT_flow_mod', 'LPT_eff_mod', 'LPT_flow_mod'], 'missing': None, 'error': None}
+[    103s] excluded DS08d {'excluded_by_design': True, 'present': True, 'opens': "does not open: OSError('Unable to synchronously open file (truncated file: eof = 2885034848, sblock->base_addr = 0, stored_eof = 2885034880)')"}
+[      0s] resume: copied 0 finished jobs
+[      1s] planned 1040 jobs over 13 domains: ['DS01', 'DS02', 'DS03', 'DS04', 'DS05', 'DS06', 'DS07', 'DS08a', 'DS08c', 'FD001', 'FD002', 'FD003', 'FD004']
+[      0s] work: 1040 of 1040 jobs to do, 4 processes
+[      3s] 25 done; last tr_DS02_M0_N1_s2 0s
+[      4s] 50 done; last cv_DS03_M0_N1_s4 0s
+[      5s] 75 done; last tr_DS04_M0_N2_s2 0s
+[      6s] 100 done; last cv_DS05_M0_N2_s4 0s
+[      7s] 125 done; last tr_DS07_M0_N1_s2 0s
+[      8s] 150 done; last cv_DS08a_M0_N1_s4 0s
+[      8s] 175 done; last tr_DS08c_M0_N2_s2 0s
+[     34s] 200 done; last cv_DS01_M1_N2_s4 4s
+[     49s] 225 done; last tr_DS03_M1_N1_s2 2s
+[     81s] 250 done; last cv_DS04_M1_N1_s4 5s
+[    106s] 275 done; last tr_DS05_M1_N2_s2 5s
+[    143s] 300 done; last cv_DS06_M1_N2_s4 8s
+[    165s] 325 done; last tr_DS08a_M1_N1_s2 1s
+[    184s] 350 done; last cv_DS08c_M1_N1_s4 4s
+[    234s] 375 done; last tr_DS01_M2_N2_s2 2s
+[    265s] 400 done; last cv_DS02_M2_N2_s4 4s
+[    317s] 425 done; last tr_DS04_M2_N1_s2 2s
+[    361s] 450 done; last cv_DS05_M2_N1_s4 13s
+[    397s] 475 done; last tr_DS06_M2_N2_s2 3s
+[    446s] 500 done; last cv_DS07_M2_N2_s4 10s
+[    489s] 525 done; last tr_DS08c_M2_N1_s2 3s
+[    523s] 550 done; last cv_DS01_M3_N1_s4 8s
+[    545s] 575 done; last tr_DS02_M3_N2_s2 1s
+[    579s] 600 done; last cv_DS03_M3_N2_s4 8s
+[    600s] 625 done; last tr_DS05_M3_N1_s2 2s
+[    627s] 650 done; last cv_DS06_M3_N1_s4 5s
+[    653s] 675 done; last tr_DS07_M3_N2_s2 2s
+[    683s] 700 done; last cv_DS08a_M3_N2_s4 6s
+[    696s] 725 done; last tr_FD001_M0_N1_s2 2s
+[    706s] 750 done; last cv_FD002_M0_N1_s4 1s
+[    725s] 775 done; last tr_FD003_M0_N2_s2 3s
+[    744s] 800 done; last cv_FD004_M0_N2_s4 6s
+[   1027s] 825 done; last tr_FD002_M1_N1_s2 104s
+[   1274s] 850 done; last cv_FD003_M1_N1_s4 29s
+[   1535s] 875 done; last tr_FD004_M1_N2_s2 28s
+[   1889s] 882 done; last cv_FD001_M2_N1_s0 321s
+[   1993s] 884 done; last cv_FD001_M2_N1_s1 401s
+[   2290s] 888 done; last cv_FD001_M2_N1_s3 400s
+[   2370s] 890 done; last cv_FD001_M2_N1_s4 392s
+[   2584s] 900 done; last cv_FD001_M2_N2_s4 177s
+[   3151s] 902 done; last cv_FD002_M2_N1_s0 700s
+[   3170s] 904 done; last cv_FD002_M2_N1_s1 586s
+[   3424s] 906 done; last cv_FD002_M2_N1_s2 751s
+[   3684s] 908 done; last cv_FD002_M2_N1_s3 612s
+[   3895s] 910 done; last cv_FD002_M2_N1_s4 725s
+[   3895s] 912 done; last cv_FD002_M2_N2_s0 400s
+[   3895s] 914 done; last cv_FD002_M2_N2_s1 334s
+[   4144s] 916 done; last cv_FD002_M2_N2_s2 369s
+[   4254s] 918 done; last cv_FD002_M2_N2_s3 404s
+[   4254s] 920 done; last cv_FD002_M2_N2_s4 324s
+[   4424s] 922 done; last cv_FD003_M2_N1_s0 352s
+[   4661s] 924 done; last cv_FD003_M2_N1_s1 408s
+[   4661s] 925 done; last tr_FD003_M2_N1_s2 172s
+[   4709s] 926 done; last cv_FD003_M2_N1_s2 391s
+[   4869s] 928 done; last cv_FD003_M2_N1_s3 443s
+[   5194s] 930 done; last cv_FD003_M2_N1_s4 533s
+[   5982s] 942 done; last cv_FD004_M2_N1_s0 788s
+[   6048s] 944 done; last cv_FD004_M2_N1_s1 730s
+[   6430s] 946 done; last cv_FD004_M2_N1_s2 1008s
+[   6462s] 948 done; last cv_FD004_M2_N1_s3 665s
+[   6779s] 950 done; last cv_FD004_M2_N1_s4 731s
+[   6779s] 952 done; last cv_FD004_M2_N2_s0 403s
+[   6891s] 954 done; last cv_FD004_M2_N2_s1 429s
+[   7059s] 956 done; last cv_FD004_M2_N2_s2 422s
+[   7192s] 958 done; last cv_FD004_M2_N2_s3 414s
+[   7235s] 960 done; last cv_FD004_M2_N2_s4 367s
+[   7659s] 975 done; last tr_FD001_M3_N2_s2 65s
+[   8184s] 982 done; last cv_FD002_M3_N1_s0 472s
+[   8454s] 984 done; last cv_FD002_M3_N1_s1 644s
+[   8612s] 986 done; last cv_FD002_M3_N1_s2 666s
+[   9048s] 988 done; last cv_FD002_M3_N1_s3 863s
+[   9113s] 990 done; last cv_FD002_M3_N1_s4 705s
+[   9113s] 992 done; last cv_FD002_M3_N2_s0 352s
+[   9113s] 994 done; last cv_FD002_M3_N2_s1 338s
+[   9284s] 996 done; last cv_FD002_M3_N2_s2 310s
+[   9393s] 1000 done; last cv_FD002_M3_N2_s4 280s
+[   9587s] 1002 done; last cv_FD003_M3_N1_s0 306s
+[   9623s] 1004 done; last cv_FD003_M3_N1_s1 300s
+[  10812s] 1022 done; last cv_FD004_M3_N1_s0 714s
+[  11074s] 1024 done; last cv_FD004_M3_N1_s1 906s
+[  11074s] 1025 done; last tr_FD004_M3_N1_s2 206s
+[  11276s] 1026 done; last cv_FD004_M3_N1_s2 872s
+[  11347s] 1028 done; last cv_FD004_M3_N1_s3 719s
+[  11772s] 1030 done; last cv_FD004_M3_N1_s4 866s
+[  11772s] 1032 done; last cv_FD004_M3_N2_s0 457s
+[  11800s] 1034 done; last cv_FD004_M3_N2_s1 452s
+[  11921s] 1036 done; last cv_FD004_M3_N2_s2 410s
+[  12099s] 1038 done; last cv_FD004_M3_N2_s3 352s
+[  12163s] 1040 done; last cv_FD004_M3_N2_s4 364s
+[  12164s] work finished: 0 jobs left
+[      6s] collect: 5560 rows; 1008 pair cells; R not NaN: 1008

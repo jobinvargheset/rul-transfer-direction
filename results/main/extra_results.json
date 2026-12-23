@@ -1,0 +1,38 @@
+{
+ "kendall_W_N1": {
+  "pooled": 0.91,
+  "cmapss": 0.77,
+  "ncmapss": 0.894
+ },
+ "spearman_between_models_N1": {
+  "M1": {
+   "M1": 1.0,
+   "M2": 0.876,
+   "M3": 0.803
+  },
+  "M2": {
+   "M1": 0.876,
+   "M2": 1.0,
+   "M3": 0.915
+  },
+  "M3": {
+   "M1": 0.803,
+   "M2": 0.915,
+   "M3": 1.0
+  }
+ },
+ "age_reference": {
+  "DS": {
+   "n": 72,
+   "age_beats_best_of_M1_M2": 30,
+   "median_rmse_age": 11.71,
+   "median_rmse_best": 11.97
+  },
+  "FD": {
+   "n": 12,
+   "age_beats_best_of_M1_M2": 3,
+   "median_rmse_age": 38.91,
+   "median_rmse_best": 23.35
+  }
+ }
+}

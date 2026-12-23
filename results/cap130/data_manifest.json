@@ -1,0 +1,74 @@
+{
+ "FD001": {
+  "file": "train_FD001.txt",
+  "n_units": 100,
+  "rows": 20631,
+  "life_range": [
+   128,
+   362
+  ],
+  "n_conditions_approx": 1
+ },
+ "FD002": {
+  "file": "train_FD002.txt",
+  "n_units": 260,
+  "rows": 53759,
+  "life_range": [
+   128,
+   378
+  ],
+  "n_conditions_approx": 6
+ },
+ "FD003": {
+  "file": "train_FD003.txt",
+  "n_units": 100,
+  "rows": 24720,
+  "life_range": [
+   145,
+   525
+  ],
+  "n_conditions_approx": 1
+ },
+ "FD004": {
+  "file": "train_FD004.txt",
+  "n_units": 249,
+  "rows": 61249,
+  "life_range": [
+   128,
+   543
+  ],
+  "n_conditions_approx": 6
+ },
+ "DS01": {
+  "missing": true
+ },
+ "DS02": {
+  "missing": true
+ },
+ "DS03": {
+  "missing": true
+ },
+ "DS04": {
+  "missing": true
+ },
+ "DS05": {
+  "missing": true
+ },
+ "DS06": {
+  "missing": true
+ },
+ "DS07": {
+  "missing": true
+ },
+ "DS08a": {
+  "missing": true
+ },
+ "DS08c": {
+  "missing": true
+ },
+ "DS08d": {
+  "excluded_by_design": true,
+  "present": false,
+  "opens": null
+ }
+}

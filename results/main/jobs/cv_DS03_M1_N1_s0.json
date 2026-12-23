@@ -1,0 +1,1 @@
+{"job": {"kind": "cv", "dom": "DS03", "model": "M1", "norm": "N1", "seed": 0, "fam": "ncmapss", "cost": 0}, "info": {"fold0": {"iters": 86}, "fold1": {"iters": 258}, "fold2": {"iters": 56}, "fold3": {"iters": 169}, "fold4": {"iters": 66}}, "seconds": 5.1}

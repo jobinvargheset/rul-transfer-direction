@@ -1,0 +1,1 @@
+{"job": {"kind": "tr", "dom": "FD001", "model": "M3", "norm": "N1", "seed": 2, "fam": "cmapss", "cost": 3}, "info": {"epochs": 16, "params": 6561}, "seconds": 51.08}

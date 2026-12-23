@@ -1,0 +1,14 @@
+{
+  "id": "jobinvarghese1/rtd-cap130-rul-transfer-direction",
+  "title": "RTD cap130 RUL transfer direction",
+  "code_file": "rtd_cap130.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["jobinvarghese1/cmapss-fd001-fd004-transfer"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

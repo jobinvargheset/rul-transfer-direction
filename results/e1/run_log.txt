@@ -1,0 +1,38 @@
+[      1s] E1 prepared FD001 {'n_units': 100, 'alt_range': [-8.699999809265137, 8.699999809265137], 'frac_first': [0.9921875, 0.9972375631332397]}
+[      1s] E1 prepared FD002 {'n_units': 260, 'alt_range': [0.0, 42008.0], 'frac_first': [0.9921875, 0.9973545074462891]}
+[      2s] E1 prepared FD003 {'n_units': 100, 'alt_range': [-8.600000381469727, 8.600000381469727], 'frac_first': [0.9931034445762634, 0.9980952143669128]}
+[      2s] E1 prepared FD004 {'n_units': 249, 'alt_range': [0.0, 42008.0], 'frac_first': [0.9921875, 0.9981583952903748]}
+[     10s] E1 prepared DS01 {'n_units': 10, 'alt_range': [7366.34375, 23775.384765625], 'frac_first': [0.9866666793823242, 0.9900000095367432]}
+[     17s] E1 prepared DS02 {'n_units': 9, 'alt_range': [10025.08984375, 26443.630859375], 'frac_first': [0.9830508232116699, 0.9887640476226807]}
+[     27s] E1 prepared DS03 {'n_units': 15, 'alt_range': [7366.34375, 23775.384765625], 'frac_first': [0.9830508232116699, 0.9892473220825195]}
+[     36s] E1 prepared DS04 {'n_units': 10, 'alt_range': [8315.0107421875, 23775.384765625], 'frac_first': [0.9855072498321533, 0.9900000095367432]}
+[     43s] E1 prepared DS05 {'n_units': 10, 'alt_range': [7366.34375, 23775.384765625], 'frac_first': [0.9846153855323792, 0.9900000095367432]}
+[     50s] E1 prepared DS06 {'n_units': 10, 'alt_range': [7366.34375, 23775.384765625], 'frac_first': [0.9846153855323792, 0.9898989796638489]}
+[     60s] E1 prepared DS07 {'n_units': 10, 'alt_range': [7366.34375, 23775.384765625], 'frac_first': [0.9850746393203735, 0.9895833134651184]}
+[     81s] E1 prepared DS08a {'n_units': 15, 'alt_range': [7366.34375, 23775.384765625], 'frac_first': [0.9803921580314636, 0.9894737005233765]}
+[     92s] E1 prepared DS08c {'n_units': 10, 'alt_range': [8315.0107421875, 23775.384765625], 'frac_first': [0.9791666865348816, 0.9838709831237793]}
+[     92s] E1 planned 260 jobs over ['FD001', 'FD002', 'FD003', 'FD004', 'DS01', 'DS02', 'DS03', 'DS04', 'DS05', 'DS06', 'DS07', 'DS08a', 'DS08c']
+[      0s] E1 work: 260 of 260 jobs
+[     37s] E1 20 done; last cv_DS02_M1_s4 2s
+[     66s] E1 40 done; last cv_DS04_M1_s4 1s
+[    112s] E1 60 done; last cv_DS06_M1_s4 4s
+[    143s] E1 80 done; last cv_DS08a_M1_s4 10s
+[    181s] E1 100 done; last cv_FD001_M1_s4 15s
+[    369s] E1 120 done; last cv_FD003_M1_s4 19s
+[    567s] E1 140 done; last cv_DS01_M2_s4 14s
+[    637s] E1 160 done; last cv_DS03_M2_s4 16s
+[    683s] E1 180 done; last cv_DS05_M2_s4 11s
+[    741s] E1 200 done; last cv_DS07_M2_s4 13s
+[    798s] E1 220 done; last cv_DS08c_M2_s4 10s
+[   1568s] E1 232 done; last cv_FD002_M2_s0 469s
+[   1691s] E1 234 done; last cv_FD002_M2_s1 487s
+[   1752s] E1 236 done; last cv_FD002_M2_s2 457s
+[   2011s] E1 238 done; last cv_FD002_M2_s3 455s
+[   2011s] E1 240 done; last cv_FD002_M2_s4 343s
+[   2823s] E1 252 done; last cv_FD004_M2_s0 593s
+[   2837s] E1 254 done; last cv_FD004_M2_s1 507s
+[   2895s] E1 256 done; last cv_FD004_M2_s2 444s
+[   2991s] E1 258 done; last cv_FD004_M2_s3 371s
+[   3177s] E1 260 done; last cv_FD004_M2_s4 341s
+[   3178s] E1 work finished: 0 left
+[   3180s] E1 collect: 1690 rows; 312 pair cells
