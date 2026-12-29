@@ -1,1 +1,1 @@
-{"job": {"kind": "cv", "dom": "FD001", "model": "M1", "seed": 4, "cost": 1}, "info": {"fold0": {"iters": 148}, "fold1": {"iters": 272}, "fold2": {"iters": 276}, "fold3": {"iters": 150}, "fold4": {"iters": 185}}, "seconds": 15.23}
+{"job": {"kind": "cv", "dom": "FD001", "model": "M1", "seed": 4, "cost": 1}, "info": {"fold0": {"iters": 133}, "fold1": {"iters": 273}, "fold2": {"iters": 219}, "fold3": {"iters": 182}, "fold4": {"iters": 150}}, "seconds": 13.26}

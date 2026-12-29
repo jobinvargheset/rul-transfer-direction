@@ -1,1 +1,1 @@
-{"job": {"kind": "tr", "dom": "FD001", "model": "M3", "norm": "N1", "seed": 1, "fam": "cmapss", "cost": 3}, "info": {"epochs": 24, "params": 6561}, "seconds": 73.13}
+{"job": {"kind": "tr", "dom": "FD001", "model": "M3", "norm": "N1", "seed": 1, "fam": "cmapss", "cost": 3}, "info": {"epochs": 30, "params": 6561}, "seconds": 98.2}

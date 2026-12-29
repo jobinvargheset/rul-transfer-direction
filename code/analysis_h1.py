@@ -54,14 +54,15 @@ def additive_antisym(m, block):
     def stat(Rs_):
         y = Rs_.mean(1); beta = np.linalg.lstsq(X, y, rcond=None)[0]; e = y - X @ beta
         return float(sum(((e[pos[(s, t)]] - e[pos[(t, s)]]) / 2) ** 2 for s, t in up))
-    T0 = stat(Rs); ge = 0
-    for _ in range(NPERM // 5):
-        P = Rs.copy()
-        for s, t in up:
-            flip = rng.random(len(seeds)) < 0.5; i, j = pos[(s, t)], pos[(t, s)]
-            P[i, flip], P[j, flip] = Rs[j, flip], Rs[i, flip]
-        ge += stat(P) >= T0
-    return T0, (ge + 1) / (NPERM // 5 + 1)
+    # DEV-5: swapping raw R also swaps the source and target effects and inflates the null. Flip the signs of the
+    # seed deviations of the antisymmetric residual instead, so the null holds seed noise only.
+    T0 = stat(Rs)
+    E = Rs - X @ np.linalg.lstsq(X, Rs, rcond=None)[0]
+    A = np.array([(E[pos[(s, t)]] - E[pos[(t, s)]]) / 2 for s, t in up])      # pairs x seeds
+    dev = A - A.mean(1, keepdims=True); ge = 0
+    for _ in range(NPERM):
+        ge += float(((dev * rng.choice([-1, 1], size=dev.shape)).mean(1) ** 2).sum()) >= T0
+    return T0, (ge + 1) / (NPERM + 1)
 
 
 out = {"primary": {}, "per_model_block": [], "additive_antisym": [], "pair_A": []}

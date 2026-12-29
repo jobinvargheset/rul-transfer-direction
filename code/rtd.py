@@ -166,14 +166,29 @@ def prepare():
 
 
 # ------------------------------------------------------------------------------------- normalisation
+# DEV-3: a setting whose source standard deviation is below this physical tolerance does not vary in the source
+# (measurement jitter only). It is set to 0 for every unit, source and target. Uses source data only.
+# C-MAPSS: altitude (kft), Mach, TRA. N-CMAPSS: altitude (ft), Mach, TRA, T2.
+SETTING_TOL = {"cmapss": np.array([0.5, 0.01, 1.0]), "ncmapss": np.array([500.0, 0.01, 1.0, 1.0])}
+
+
+def dead_settings(units, family):
+    W = np.vstack([u["W"] for u in units]).astype(np.float64)
+    return W.std(0) < SETTING_TOL[family]
+
+
 class N1:
     """Global min-max on training units (sensors and settings). RUL-DiT protocol."""
+    def __init__(self, family): self.family = family
     def fit(self, units):
+        self.dead = dead_settings(units, self.family)
         Z = np.vstack([np.c_[u["X"], u["W"]] for u in units])
         self.lo, self.hi = Z.min(0), Z.max(0); return self
     def transform(self, u):
         Z = np.c_[u["X"], u["W"]]
-        return ((Z - self.lo) / np.where(self.hi > self.lo, self.hi - self.lo, 1.0)).astype(np.float32)
+        out = ((Z - self.lo) / np.where(self.hi > self.lo, self.hi - self.lo, 1.0)).astype(np.float32)
+        out[:, u["X"].shape[1]:][:, self.dead] = 0.0
+        return out
 
 
 class N2:
@@ -186,6 +201,7 @@ class N2:
         X = np.vstack([u["X"] for u in units]); W = np.vstack([u["W"] for u in units]).astype(np.float64)
         self.wmu, self.wsd = W.mean(0), W.std(0) + 1e-9
         self.gmu, self.gsd = X.mean(0), X.std(0) + 1e-9
+        self.dead = dead_settings(units, self.family)
         self.stats = {}
         if self.family == "cmapss":
             from sklearn.cluster import KMeans
@@ -212,6 +228,7 @@ class N2:
             mu, sd = self.stats.get(int(c), (self.gmu, self.gsd))
             out[i] = (X[i] - mu) / sd
         Wz = (u["W"] - self.wmu) / self.wsd
+        Wz[:, self.dead] = 0.0
         return np.c_[out, Wz].astype(np.float32)
 
 
@@ -243,7 +260,7 @@ def make_norm(nname, family, units_list):
     else:
         prep = lambda u: u
     pre = [prep(u) for u in units_list]
-    norm = (N1() if nname == "N1" else N2(family)).fit(pre)
+    norm = (N1(family) if nname == "N1" else N2(family)).fit(pre)
     return norm, prep
 
 

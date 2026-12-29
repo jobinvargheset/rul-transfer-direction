@@ -1,48 +1,62 @@
 {
  "H2_LOTO_rho": {
-  "full": 0.38,
-  "mmd": 0.388,
-  "null": 0.047
+  "full": 0.334,
+  "mmd": 0.389,
+  "null": 0.044
  },
  "H2_delta_rho_full_minus_mmd": {
-  "obs": -0.008,
+  "obs": -0.055,
   "ci95": [
-   -0.11,
-   0.073
+   -0.154,
+   0.024
   ],
-  "p_one_sided": 0.5705
+  "p_one_sided": 0.8755
  },
- "H2_full_vs_null_rho": 0.333,
+ "H2_full_vs_null_rho": 0.29,
  "H2_LOSO_rho": {
-  "full": 0.383,
-  "mmd": 0.417,
-  "null": -0.15
+  "full": 0.337,
+  "mmd": 0.439,
+  "null": -0.151
  },
  "H3a": {
   "agree": 27,
-  "n": 42,
-  "p_one_sided": 0.044214773493877146
+  "n": 40,
+  "p_one_sided": 0.01923865414210013
  },
  "H3b": {
-  "coef_src_sup": 0.006,
-  "se": 0.114,
+  "coef_src_sup": -0.064,
+  "se": 0.118,
   "ci90": [
-   -0.183,
-   0.195
+   -0.26,
+   0.132
   ],
   "ci95": [
-   -0.22,
-   0.232
+   -0.298,
+   0.17
   ],
-  "p_tost": 0.2057080168763011,
+  "p_tost": 0.3799600677635428,
   "n_src_sup": 23
  },
  "H4": {
   "n": 42,
-  "median_absA_N1": 0.143,
+  "median_absA_N1": 0.173,
   "median_absA_N2": 0.335,
   "share_N2_lower": 0.31,
   "p_two_sided": 0.003954921165131964
+ },
+ "H4_raw": {
+  "cmapss": {
+   "pairs": 12,
+   "N2_lower": 10,
+   "median_N1": 33.755725,
+   "median_N2": 27.185575
+  },
+  "ncmapss": {
+   "pairs": 72,
+   "N2_lower": 16,
+   "median_N1": 14.01695,
+   "median_N2": 16.177374999999998
+  }
  },
  "holm": {
   "H1": {
@@ -50,16 +64,16 @@
    "p_holm": 0.0005
   },
   "H2": {
-   "p": 0.5705,
-   "p_holm": 0.5705
+   "p": 0.8755,
+   "p_holm": 0.8755
   },
   "H3a": {
-   "p": 0.04421,
-   "p_holm": 0.13264
+   "p": 0.01924,
+   "p_holm": 0.05772
   },
   "H3b_tost": {
-   "p": 0.20571,
-   "p_holm": 0.41142
+   "p": 0.37996,
+   "p_holm": 0.75992
   },
   "H4": {
    "p": 0.00395,
@@ -69,7 +83,7 @@
  "risk": {
   "n_risky": 11,
   "n": 84,
-  "auroc_loto": 0.807,
+  "auroc_loto": 0.809,
   "net_benefit": {
    "0.1": {
     "model": 0.089,
@@ -77,22 +91,22 @@
     "flag_none": 0.0
    },
    "0.2": {
-    "model": 0.068,
+    "model": 0.06,
     "flag_all": -0.086,
     "flag_none": 0.0
    },
    "0.3": {
-    "model": 0.039,
+    "model": 0.044,
     "flag_all": -0.241,
     "flag_none": 0.0
    },
    "0.4": {
-    "model": 0.004,
+    "model": 0.032,
     "flag_all": -0.448,
     "flag_none": 0.0
    },
    "0.5": {
-    "model": -0.048,
+    "model": 0.036,
     "flag_all": -0.738,
     "flag_none": 0.0
    }

@@ -93,6 +93,7 @@ def run_job(j):
             res[f"{t}|{j['norm']}"] = pred(W)
             if j["norm"] == "N1":                                                    # N3: transductive target scaling
                 n3, p3 = make_norm("N1", fam, [tu[k] for k in tk])
+                n3.dead = norm.dead   # DEV-3: the model never saw these channels
                 res[f"{t}|N3"] = pred(build(tu, tk, n3, L, cap, p3)[0])
             del W
     else:

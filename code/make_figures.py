@@ -103,26 +103,26 @@ def fig1():
 
 # ------------------------------------------------------------------ Fig 2: transfer matrices (R and A), M2, N1
 def fig2():
-    p = ps[(ps.model == "M2") & (ps.norm == "N1")].set_index(["src", "tgt"])
-    Rm = np.full((13, 13), np.nan); Am = np.full((13, 13), np.nan)
-    for i, a in enumerate(ALL):
-        for j, b in enumerate(ALL):
-            if (a, b) in p.index: Rm[i, j] = p.loc[(a, b), "R"]
-            if (a, b) in p.index and (b, a) in p.index: Am[i, j] = p.loc[(a, b), "R"] - p.loc[(b, a), "R"]
-    fig, axs = plt.subplots(1, 2, figsize=(8.2, 3.7), gridspec_kw={"wspace": 0.55})
-    for ax, M, lab in ((axs[0], Rm, "R = log(RMSE$_{s→t}$ / RMSE$_{t→t}$)"), (axs[1], Am, "A(s,t) = R(s→t) − R(t→s)")):
-        v = np.nanmax(np.abs(M)); im = ax.imshow(M, cmap=DIV, norm=TwoSlopeNorm(0, -v, v))
-        for i in range(13):
-            ax.add_patch(plt.Rectangle((i - .5, i - .5), 1, 1, fill=False, ec=TXT, lw=0.8))
-        ax.add_patch(plt.Rectangle((3.5, -.5), 9, 4, color="#ececec", lw=0))
-        ax.add_patch(plt.Rectangle((-.5, 3.5), 4, 9, color="#ececec", lw=0))
-        ax.axhline(3.5, color=TXT2, lw=0.8); ax.axvline(3.5, color=TXT2, lw=0.8)
-        ax.set_xticks(range(13)); ax.set_xticklabels(ALL, rotation=90); ax.set_yticks(range(13)); ax.set_yticklabels(ALL)
-        ax.set_xlabel("target t"); ax.set_ylabel("source s"); ax.tick_params(length=0)
+    """v6: one matrix per dataset (no empty cross-dataset blocks); R-bar = mean of LightGBM and CNN, as in the text."""
+    Rb = Rbar("N1")
+    fig, axs = plt.subplots(1, 2, figsize=(8.0, 3.7), gridspec_kw={"width_ratios": [4, 9], "wspace": 0.35})
+    v = max(abs(Rb.min()), abs(Rb.max()))
+    for ax, doms, ttl in ((axs[0], C, "(a) C-MAPSS"), (axs[1], N, "(b) N-CMAPSS")):
+        k = len(doms); M = np.full((k, k), np.nan)
+        for i, a in enumerate(doms):
+            for j, b in enumerate(doms):
+                if a != b: M[i, j] = Rb[(a, b)]
+        im = ax.imshow(M, cmap=DIV, norm=TwoSlopeNorm(0, -v, v))
+        for i in range(k):
+            ax.add_patch(plt.Rectangle((i - .5, i - .5), 1, 1, color="#ececec", lw=0))
+            for j in range(k):
+                if i != j: ax.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=6.5 if k == 4 else 5.2,
+                                   color="white" if abs(M[i, j]) > 0.6 * v else TXT)
+        ax.set_xticks(range(k)); ax.set_xticklabels(doms, rotation=90); ax.set_yticks(range(k)); ax.set_yticklabels(doms)
+        ax.set_xlabel("target t"); ax.set_ylabel("source s"); ax.tick_params(length=0); ax.set_title(ttl, loc="left")
         for sp in ax.spines.values(): sp.set_visible(False)
-        cb = fig.colorbar(im, ax=ax, shrink=0.75, pad=0.02); cb.set_label(lab); cb.outline.set_visible(False)
-    axs[0].set_title("(a) normalised transfer gap", loc="left"); axs[1].set_title("(b) direction asymmetry", loc="left")
-    note(fig, 0.01, -0.03, "1D-CNN, source-only min–max (N1), mean of 5 seeds. Outlined diagonal: in-domain reference. Grey: cross-dataset pairs (not in the main run; see the E1 arm).",
+    cb = fig.colorbar(im, ax=axs, shrink=0.75, pad=0.02); cb.set_label("R̄ = ln(RMSE$_{s→t}$ / RMSE$_{t→t}$)"); cb.outline.set_visible(False)
+    note(fig, 0.01, -0.03, "Mean of LightGBM and CNN, N1, 5 seeds. Grey diagonal: in-domain reference. The asymmetry A is the difference between cells mirrored across the diagonal.",
              fontsize=6.5, color=TXT2)
     save(fig, "fig2_transfer_matrices")
 
@@ -135,15 +135,15 @@ def fig3():
         Us, Ut = load_units(s), load_units(t)
         S = np.vstack([u["W"][:, :3] for u in Us.values()]).astype(float); T = np.vstack([u["W"][:, :3] for u in Ut.values()]).astype(float)
         rng = np.random.default_rng(0); S = S[rng.choice(len(S), min(1500, len(S)), replace=False)]; T = T[rng.choice(len(T), min(1500, len(T)), replace=False)]
-        mu, sd = S.mean(0), S.std(0) + 1e-9; Sz, Tz = (S - mu) / sd, (T - mu) / sd
-        thr = np.quantile(NearestNeighbors(n_neighbors=6).fit(Sz).kneighbors(Sz)[0][:, 1:].mean(1), 0.95)
+        tol = rtd.SETTING_TOL['cmapss' if s.startswith('FD') else 'ncmapss'][:3]; mu, sd = S.mean(0), np.maximum(S.std(0), tol); Sz, Tz = (S - mu) / sd, (T - mu) / sd
+        thr = max(np.quantile(NearestNeighbors(n_neighbors=6).fit(Sz).kneighbors(Sz)[0][:, 1:].mean(1), 0.95), float(np.linalg.norm(tol / sd)))
         cov = NearestNeighbors(n_neighbors=5).fit(Sz).kneighbors(Tz)[0].mean(1) <= thr
         ax = fig.add_subplot(1, 2, k + 1, projection="3d"); a = 1.0 if s.startswith("FD") else 1e-3
         ax.scatter(S[:, 0] * a, S[:, 1], S[:, 2], s=4, color=BLUE, alpha=0.35, label=f"source {s}", depthshade=False)
         ax.scatter(T[cov, 0] * a, T[cov, 1], T[cov, 2], s=4, color="#9c9c9c", alpha=0.5, label=f"target {t}, covered", depthshade=False)
         ax.scatter(T[~cov, 0] * a, T[~cov, 1], T[~cov, 2], s=6, color=ORANGE, alpha=0.8, label=f"target {t}, not covered", depthshade=False)
         ax.set_xlabel("altitude (kft)" if s.startswith("FD") else "altitude (kft)"); ax.set_ylabel("Mach"); ax.set_zlabel("TRA")
-        ax.set_title(f"({'ab'[k]}) {s} → {t}: coverage D1 = {cov.mean():.2f}", loc="left")
+        ax.set_title(f"({'ab'[k]}) {s} → {t}: coverage D1 = {hp.set_index(['src', 'tgt']).D1[(s, t)]:.2f}", loc="left")
         ax.view_init(elev=20, azim=-60); ax.legend(loc="upper left", fontsize=6, markerscale=2)
         for p in (ax.xaxis.pane, ax.yaxis.pane, ax.zaxis.pane): p.set_facecolor("white"); p.set_edgecolor(GRID)
     note(fig, 0.01, -0.02, "FD001 runs at a single operating condition (one point). Settings per cycle (C-MAPSS) or per-flight means (N-CMAPSS). Covered: 5-NN distance within the source's 95th-percentile kNN distance.",
@@ -153,23 +153,27 @@ def fig3():
 
 # ------------------------------------------------------------------ Fig 4: response surface R over (coverage, MMD)
 def fig4():
-    d = hp.copy(); x, y = d.D1.values, np.log10(d.D2.values + 1e-6)
-    X = np.c_[np.ones(len(d)), x, y]; b = np.linalg.lstsq(X, d.R.values, rcond=None)[0]
-    gx, gy = np.meshgrid(np.linspace(x.min(), x.max(), 30), np.linspace(y.min(), y.max(), 30)); gz = b[0] + b[1] * gx + b[2] * gy
-    fig = plt.figure(figsize=(7.4, 3.3)); ax = fig.add_subplot(1, 3, (1, 2), projection="3d")
-    ax.plot_surface(gx, gy, gz, cmap=SEQ, alpha=0.45, linewidth=0, antialiased=True)
-    for blk, col, lab in (("cmapss", BLUE, "C-MAPSS pairs"), ("ncmapss", ORANGE, "N-CMAPSS pairs")):
-        m = d.block == blk; ax.scatter(x[m], y[m], d.R[m], color=col, s=14, edgecolor="white", linewidth=0.5, label=lab, depthshade=False)
-    ax.set_xlabel("coverage D1"); ax.set_ylabel("log10 MMD D2"); ax.set_zlabel("R̄"); ax.view_init(elev=22, azim=-130)
-    for p in (ax.xaxis.pane, ax.yaxis.pane, ax.zaxis.pane): p.set_facecolor("white"); p.set_edgecolor(GRID)
-    ax.legend(loc="upper left", fontsize=6.5); ax.set_title(f"(a) R̄ ≈ {b[0]:.2f} {b[1]:+.2f}·D1 {b[2]:+.2f}·log10 D2", loc="left")
-    ax2 = fig.add_subplot(1, 3, 3); grid(ax2)
-    for blk, col in (("cmapss", BLUE), ("ncmapss", ORANGE)):
-        m = d.block == blk; ax2.scatter(d.D6[m], d.R[m], s=12, color=col, edgecolor="white", linewidth=0.5)
-    ax2.set_xscale("log"); ax2.set_xlabel("early-life MMD D6 (first 10 cycles)"); ax2.set_ylabel("R̄")
+    """v6: 2-D views instead of the 3-D plane."""
     from scipy.stats import spearmanr
-    ax2.set_title(f"(b) early-life shift, ρ = {spearmanr(d.D6, d.R)[0]:.2f}", loc="left")
-    note(fig, 0.01, -0.07, "R̄ = mean of LightGBM and CNN, N1. Surface: least-squares plane over the 84 within-dataset pairs (descriptive).", fontsize=6.5, color=TXT2)
+    d = hp.copy()
+    fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.2), gridspec_kw={"wspace": 0.32})
+    ax = axs[0]; grid(ax)
+    for blk, mk, lab in (("cmapss", "s", "C-MAPSS"), ("ncmapss", "o", "N-CMAPSS")):
+        m = d.block == blk
+        sc = ax.scatter(d.D2[m], d.R[m], c=d.D1[m], cmap=SEQ, vmin=0, vmax=1, marker=mk, s=22, edgecolor=TXT2, linewidth=0.4, label=lab)
+    ax.set_xscale("log"); ax.set_xlabel("feature MMD² D2 (log scale)"); ax.set_ylabel("R̄"); ax.axhline(np.log(2), color=TXT2, ls="--", lw=0.8)
+    ax.text(ax.get_xlim()[0] * 1.3, np.log(2) + 0.03, "R̄ = ln 2", fontsize=6.5, color=TXT2)
+    cb = fig.colorbar(sc, ax=ax, pad=0.02); cb.set_label("coverage D1"); cb.outline.set_visible(False)
+    leg = ax.legend(loc="upper left", fontsize=6.5)
+    for hd in leg.legend_handles: hd.set_facecolor("white")
+    ax.set_title(f"(a) ρ(D2) = {spearmanr(d.D2, d.R)[0]:.2f}", loc="left")
+    ax2 = axs[1]; grid(ax2)
+    for blk, col, mk in (("cmapss", BLUE, "s"), ("ncmapss", ORANGE, "o")):
+        m = d.block == blk; ax2.scatter(d.D6[m], d.R[m], s=18, color=col, marker=mk, edgecolor="white", linewidth=0.5)
+    ax2.set_xscale("log"); ax2.set_xlabel("early-life MMD² D6 (first 10 cycles, log scale)"); ax2.set_ylabel("R̄")
+    rc = spearmanr(d.D6[d.block == "cmapss"], d.R[d.block == "cmapss"])[0]; rn = spearmanr(d.D6[d.block == "ncmapss"], d.R[d.block == "ncmapss"])[0]
+    ax2.set_title(f"(b) ρ(D6): all {spearmanr(d.D6, d.R)[0]:.2f}, C {rc:.2f}, N {rn:.2f}", loc="left")
+    note(fig, 0.01, -0.07, "R̄ = mean of LightGBM and CNN, N1; 84 within-dataset pairs.", fontsize=6.5, color=TXT2)
     save(fig, "fig4_explanation")
 
 
@@ -182,8 +186,10 @@ def fig5():
     lim = [min(d.pred_loto_full.min(), d.R.min()) - .05, max(d.pred_loto_full.max(), d.R.max()) + .05]
     ax.plot(lim, lim, color=TXT2, lw=0.8, ls="--"); ax.set_xlim(lim); ax.set_ylim(lim)
     ax.set_xlim(lim); ax.set_ylim(lim)
-    place_labels(ax, [(f"{r.src}→{r.tgt}", (r.pred_loto_full, r.R)) for r in d.assign(err=(d.R - d.pred_loto_full).abs()).nlargest(4, "err").itertuples()],
-                 list(zip(d.pred_loto_full, d.R)), fs=6, color=TXT2)
+    worst = d.assign(err=(d.R - d.pred_loto_full).abs()).nlargest(4, "err")
+    ax.scatter(worst.pred_loto_full, worst.R, s=45, facecolor="none", edgecolor=TXT, linewidth=0.8)
+    ax.text(0.97, 0.03, "four largest errors (circled):\n" + "\n".join(f"{r.src}→{r.tgt}" for r in worst.itertuples()),
+            transform=ax.transAxes, ha="right", va="bottom", fontsize=6, color=TXT2)
     ax.set_xlabel("LOTO-predicted R̄ (pre-specified model)"); ax.set_ylabel("observed R̄"); ax.legend(loc="upper left")
     ax.set_title(f"(a) held-out targets, ρ = {h2['H2_LOTO_rho']['full']:.2f}", loc="left")
     ax = axs[1]; grid(ax); names = ["full", "mmd", "null"]; lab = ["D1+D2+D3+D4", "MMD only", "block only"]; w = 0.36; xs = np.arange(3)
@@ -209,7 +215,7 @@ def fig6():
     for a, b, A, dD in rows:
         c = a.startswith("FD"); ax.scatter(dD, A, marker="s" if c else "o", s=26 if c else 14, color=BCOL(a), edgecolor="white", linewidth=0.6, zorder=3)
     lab = {("FD001", "FD003"): (0.03, 0.68), ("DS01", "DS03"): (0.03, -0.62), ("FD001", "FD002"): (-0.40, 0.70)}
-    txt = {("FD001", "FD002"): "FD001↔FD002 and\nFD003↔FD004 (coincide)"}
+    txt = {("FD001", "FD002"): "FD001↔FD002 and\nFD003↔FD004"}
     for a, b, A, dD in rows:
         if (a, b) in lab:
             ax.annotate(txt.get((a, b), f"{a}↔{b}"), (dD, A), xytext=lab[(a, b)], textcoords="data", fontsize=6.5, color=TXT,
@@ -257,7 +263,7 @@ def fig8():
         grid(ax); ax.plot(x, y, color=TXT, lw=1.6, label="true RUL (capped 125)")
         ax.fill_between(x, Q.min(0), Q.max(0), color=AQUA, alpha=0.2, lw=0); ax.plot(x, Q.mean(0), color=AQUA, lw=1.4, label=f"in-domain ({t}, 5-fold CV)")
         ax.fill_between(x, P.min(0), P.max(0), color=BLUE, alpha=0.2, lw=0); ax.plot(x, P.mean(0), color=BLUE, lw=1.6, label=f"zero-shot from {s}")
-        rm = np.sqrt(np.mean((P.mean(0) - y) ** 2)); ax.set_title(f"{s} → {t}, engine {u[1:]}: RMSE {rm:.1f}", loc="left")
+        rm = np.sqrt(np.mean((P.mean(0) - y) ** 2)); ax.set_title(f"({'ab'[(s, t) == ('FD001', 'FD003')]}) {s} → {t}, engine {u[1:]}: RMSE {rm:.1f}", loc="left")
         ax.set_xlabel("cycle"); ax.legend(loc="lower left", fontsize=6.5)
     axs[0].set_ylabel("RUL (cycles)")
     note(fig, 0.01, -0.07, "LightGBM, N1. Line: mean of 5 seeds; band: seed range. Each panel shows the target engine with the median zero-shot RMSE for that direction.",
@@ -267,19 +273,21 @@ def fig8():
 
 # ------------------------------------------------------------------ Fig 9: risk flag ROC and decision curve
 def fig9():
+    """v6: ROC per dataset as well as pooled; decision curve over the pre-set thresholds 0.1-0.5 only."""
     from sklearn.metrics import roc_curve, roc_auc_score
     y = (hp.R > np.log(2)).astype(int).values; p = hp.risk_prob.values
     fig, axs = plt.subplots(1, 2, figsize=(6.8, 3.0)); ax = axs[0]; grid(ax)
-    fpr, tpr, _ = roc_curve(y, p); ax.plot(fpr, tpr, color=BLUE, lw=2, drawstyle="steps-post"); ax.plot([0, 1], [0, 1], color=TXT2, ls="--", lw=0.8)
-    ax.set_xlabel("false-alarm rate"); ax.set_ylabel("detection rate"); ax.set_title(f"(a) LOTO ROC, AUROC = {roc_auc_score(y, p):.2f}", loc="left")
-    ax = axs[1]; grid(ax); th = np.linspace(0.02, 0.6, 59); n = len(y)
+    for m, col, lab, ls in ((np.ones(len(y), bool), TXT, "all 84", "-"), ((hp.block == "cmapss").values, BLUE, "C-MAPSS", "-"), ((hp.block == "ncmapss").values, ORANGE, "N-CMAPSS", "-")):
+        fpr, tpr, _ = roc_curve(y[m], p[m]); ax.plot(fpr, tpr, color=col, lw=1.8, ls=ls, drawstyle="steps-post", label=f"{lab}: {roc_auc_score(y[m], p[m]):.2f}")
+    ax.plot([0, 1], [0, 1], color=TXT2, ls="--", lw=0.8)
+    ax.set_xlabel("false-alarm rate"); ax.set_ylabel("detection rate"); ax.set_title("(a) LOTO ROC (AUROC)", loc="left"); ax.legend(loc="lower right", fontsize=6.5)
+    ax = axs[1]; grid(ax); th = np.linspace(0.1, 0.5, 41); n = len(y)
     nb = [(np.sum((p >= t) & (y == 1)) - np.sum((p >= t) & (y == 0)) * t / (1 - t)) / n for t in th]
     nb_all = [(y.sum() - (n - y.sum()) * t / (1 - t)) / n for t in th]
     ax.plot(th, nb, color=BLUE, lw=2, label="risk flag (D1–D4)"); ax.plot(th, nb_all, color=ORANGE, lw=1.4, label="flag every pair")
-    ax.axhline(0, color=TXT2, lw=1.0, label="flag none"); ax.set_ylim(-0.15, max(nb) + 0.05)
-    ax.set_xlabel("risk threshold"); ax.set_ylabel("net benefit"); ax.legend(loc="upper right"); ax.set_title("(b) decision curve", loc="left")
-    note(fig, 0.01, -0.07, f"Risky pair: R̄ > ln 2 (zero-shot RMSE more than twice in-domain); {y.sum()} of {n} pairs. Logistic regression, leave one target out.",
-             fontsize=6.5, color=TXT2)
+    ax.axhline(0, color=TXT2, lw=1.0, label="flag none"); ax.set_ylim(-0.15, max(nb) + 0.05); ax.set_xlim(0.1, 0.5)
+    ax.set_xlabel("risk threshold"); ax.set_ylabel("net benefit"); ax.legend(loc="upper right"); ax.set_title("(b) decision curve, all 84 pairs", loc="left")
+    note(fig, 0.01, -0.07, f"Risky pair: R̄ > ln 2; {y.sum()} of {n} pairs. Logistic regression, leave one target out.", fontsize=6.5, color=TXT2)
     save(fig, "fig9_risk_flag")
 
 

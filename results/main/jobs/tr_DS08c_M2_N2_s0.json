@@ -1,1 +1,1 @@
-{"job": {"kind": "tr", "dom": "DS08c", "model": "M2", "norm": "N2", "seed": 0, "fam": "ncmapss", "cost": 0}, "info": {"epochs": 25, "params": 20609}, "seconds": 1.99}
+{"job": {"kind": "tr", "dom": "DS08c", "model": "M2", "norm": "N2", "seed": 0, "fam": "ncmapss", "cost": 0}, "info": {"epochs": 25, "params": 20609}, "seconds": 2.25}

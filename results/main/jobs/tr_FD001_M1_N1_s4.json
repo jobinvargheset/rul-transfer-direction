@@ -1,1 +1,1 @@
-{"job": {"kind": "tr", "dom": "FD001", "model": "M1", "norm": "N1", "seed": 4, "fam": "cmapss", "cost": 1}, "info": {"iters": 199}, "seconds": 13.76}
+{"job": {"kind": "tr", "dom": "FD001", "model": "M1", "norm": "N1", "seed": 4, "fam": "cmapss", "cost": 1}, "info": {"iters": 172}, "seconds": 13.03}

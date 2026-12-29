@@ -48,10 +48,12 @@ def settings(d): return np.vstack([U[d][k]["W"] for k in sorted(U[d])]).astype(n
 
 def coverage(s, t, k=5):
     from sklearn.neighbors import NearestNeighbors
-    S, T = settings(s), settings(t); mu, sd = S.mean(0), S.std(0) + 1e-9
+    S, T = settings(s), settings(t)
+    tol = rtd.SETTING_TOL[FAM[s]]                       # DEV-4: differences below the tolerance are the same condition
+    mu, sd = S.mean(0), np.maximum(S.std(0), tol)
     S, T = sub((S - mu) / sd, seed=1), sub((T - mu) / sd, seed=2)
     nn = NearestNeighbors(n_neighbors=k + 1).fit(S)
-    thr = np.quantile(nn.kneighbors(S)[0][:, 1:].mean(1), 0.95)
+    thr = max(np.quantile(nn.kneighbors(S)[0][:, 1:].mean(1), 0.95), float(np.linalg.norm(tol / sd)))
     dt = NearestNeighbors(n_neighbors=k).fit(S).kneighbors(T)[0].mean(1)
     return float(np.mean(dt <= thr))
 
@@ -182,6 +184,12 @@ def main():
     w = stats.wilcoxon(a1, a2)
     out["H4"] = dict(n=len(a1), median_absA_N1=round(float(np.median(a1)), 3), median_absA_N2=round(float(np.median(a2)), 3),
                      share_N2_lower=round(float(np.mean(np.array(a2) < np.array(a1))), 3), p_two_sided=float(w.pvalue))
+    # ---------------- H4, raw errors (added after review): does N2 lower the transfer RMSE itself?
+    ps_ = pd.read_csv(os.path.join(RES, "pair_summary.csv"))
+    raw = ps_[ps_.model.isin(["M1", "M2"]) & ps_.norm.isin(["N1", "N2"])].pivot_table(index=["src", "tgt"], columns="norm", values="rmse_st").reset_index()
+    raw.to_csv(os.path.join(RES, "h4_raw_rmse.csv"), index=False)
+    out["H4_raw"] = {b: dict(pairs=int(len(g)), N2_lower=int((g.N2 < g.N1).sum()), median_N1=float(g.N1.median()), median_N2=float(g.N2.median()))
+                     for b, g in raw.groupby(raw.src.map(FAM))}
     # ---------------- Holm
     h1 = json.load(open(os.path.join(RES, "h1_results.json")))["primary"]["p"]
     ps = {"H1": h1, "H2": out["H2_delta_rho_full_minus_mmd"]["p_one_sided"], "H3a": out["H3a"]["p_one_sided"],

@@ -1,10 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the article below."
-title: "Code for: Which way does it transfer? Explaining and predicting direction-dependent zero-shot remaining-useful-life transfer between turbofan fleets"
-doi: 10.5281/zenodo.25555556
+title: "Code for: Which way does it transfer? Screening direction-dependent zero-shot remaining-useful-life transfer between simulated turbofan fleets"
+doi: 10.5281/zenodo.25555555
 type: software
 license: MIT
-version: "1.0.0"
+version: "1.1.0"
+date-released: "2026-12-29"
 authors:
   - family-names: "Varghese"
     given-names: "Jobin"
@@ -27,7 +28,7 @@ keywords:
   - "prognostics"
 preferred-citation:
   type: article
-  title: "Which way does it transfer? Explaining and predicting direction-dependent zero-shot remaining-useful-life transfer between turbofan fleets"
+  title: "Which way does it transfer? Screening direction-dependent zero-shot remaining-useful-life transfer between simulated turbofan fleets"
   authors:
     - family-names: "Varghese"
       given-names: "Jobin"

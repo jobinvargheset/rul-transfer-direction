@@ -81,11 +81,14 @@ class Norm:
         Wh = np.vstack([u["W"][:10] for u in us]).astype(np.float64); Xh = np.vstack([u["X"][:10] for u in us]).astype(np.float64)
         self.reg = Ridge(alpha=1.0).fit((Wh - self.wm) / self.ws, Xh)
         R = np.vstack([self._res(u) for u in us]); self.rsd = R.std(0) + 1e-9
+        self.dead = W.std(0) < np.array([500.0, 0.01, 1.0])          # DEV-3 (altitude in feet here)
         Z = np.vstack([self._z(u) for u in us]); self.lo, self.hi = Z.min(0), Z.max(0); return self
     def _res(self, u): return u["X"].astype(np.float64) - self.reg.predict((u["W"].astype(np.float64) - self.wm) / self.ws)
     def _z(self, u): return np.c_[self._res(u) / self.rsd, u["W"]]
     def transform(self, u):
-        return ((self._z(u) - self.lo) / np.where(self.hi > self.lo, self.hi - self.lo, 1.0)).astype(np.float32)
+        out = ((self._z(u) - self.lo) / np.where(self.hi > self.lo, self.hi - self.lo, 1.0)).astype(np.float32)
+        out[:, u["X"].shape[1]:][:, self.dead] = 0.0
+        return out
 
 
 def build(units, keys, norm):

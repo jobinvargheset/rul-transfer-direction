@@ -1,1 +1,1 @@
-{"job": {"kind": "tr", "dom": "FD003", "model": "M2", "seed": 2, "cost": 2}, "info": {"epochs": 34, "params": 18929}, "seconds": 93.92}
+{"job": {"kind": "tr", "dom": "FD003", "model": "M2", "seed": 2, "cost": 2}, "info": {"epochs": 40, "params": 18929}, "seconds": 136.78}

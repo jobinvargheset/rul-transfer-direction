@@ -19,6 +19,19 @@ subprocess.run([sys.executable, "rtd.py", "--prepare"], check=True, env=env)
 man = json.load(open("results/data_manifest.json"))
 print({k: (v.get("n_units") or (v.get("n_dev"), v.get("n_test")) or v.get("opens")) for k, v in man.items()})
 subprocess.run([sys.executable, "rtd_main.py", "--resume_from", "/kaggle/input", "--plan"], check=True, env=env)"""))
+C.append(nbf.v4.new_markdown_cell("""## Check before the full run
+Trains the CNN on FD001 and FD003 (seed 0) and prints how often it outputs the cap (125) on the other subsets.
+Shares near 1.0 mean the output is still constant: read this before trusting the results (a batch run continues into the full run)."""))
+C.append(nbf.v4.new_code_cell("""check = \'\'\'
+import numpy as np, rtd_main as m
+for d in ("FD001", "FD003"):
+    for n in ("N1", "N2"):
+        j = dict(kind="tr", dom=d, model="M2", norm=n, seed=0, fam="cmapss"); print(m.run_job(j))
+        z = np.load("results/jobs/" + m.jid(j) + ".npz")
+        for k in z.files:
+            print(d, "->", k, "share at cap", round(float((z[k] >= 124.9).mean()), 3), "| sd of output", round(float(z[k].std()), 1))
+\'\'\'
+subprocess.run([sys.executable, "-c", check], check=True, env=env)"""))
 C.append(nbf.v4.new_code_cell("""subprocess.run([sys.executable, "rtd_main.py", "--work", str(os.cpu_count() or 4)], check=True, env=env)
 subprocess.run([sys.executable, "rtd_main.py", "--collect"], check=True, env=env)
 print("".join(open("results/run_log.txt", encoding="utf-8").readlines()[-8:]))"""))

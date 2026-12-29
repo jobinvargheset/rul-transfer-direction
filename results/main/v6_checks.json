@@ -1,0 +1,310 @@
+{
+ "references": {
+  "own (R, as in the paper)": {
+   "cmapss": {
+    "variance_explained": {
+     "source": 0.108,
+     "target": 0.064,
+     "both": 0.146
+    },
+    "rho_target_effect_vs_indomain_error": 0.0,
+    "best_sources": [
+     "FD004",
+     "FD002",
+     "FD003"
+    ],
+    "worst_sources": [
+     "FD003",
+     "FD001"
+    ],
+    "hardest_targets": [
+     "FD003",
+     "FD004"
+    ],
+    "harder_direction_same_as_R": "6 of 6",
+    "rho_A_with_R": 1.0
+   },
+   "ncmapss": {
+    "variance_explained": {
+     "source": 0.519,
+     "target": 0.218,
+     "both": 0.777
+    },
+    "rho_target_effect_vs_indomain_error": -0.73,
+    "best_sources": [
+     "DS06",
+     "DS05",
+     "DS03"
+    ],
+    "worst_sources": [
+     "DS02",
+     "DS04"
+    ],
+    "hardest_targets": [
+     "DS08c",
+     "DS01"
+    ],
+    "harder_direction_same_as_R": "36 of 36",
+    "rho_A_with_R": 1.0
+   }
+  },
+  "constant predictor M0 in-domain": {
+   "cmapss": {
+    "variance_explained": {
+     "source": 0.17,
+     "target": 0.293,
+     "both": 0.355
+    },
+    "rho_target_effect_vs_indomain_error": 0.6,
+    "best_sources": [
+     "FD004",
+     "FD002",
+     "FD003"
+    ],
+    "worst_sources": [
+     "FD003",
+     "FD001"
+    ],
+    "hardest_targets": [
+     "FD002",
+     "FD004"
+    ],
+    "harder_direction_same_as_R": "6 of 6",
+    "rho_A_with_R": 0.77
+   },
+   "ncmapss": {
+    "variance_explained": {
+     "source": 0.426,
+     "target": 0.333,
+     "both": 0.81
+    },
+    "rho_target_effect_vs_indomain_error": 0.43,
+    "best_sources": [
+     "DS06",
+     "DS05",
+     "DS07"
+    ],
+    "worst_sources": [
+     "DS04",
+     "DS02"
+    ],
+    "hardest_targets": [
+     "DS08c",
+     "DS04"
+    ],
+    "harder_direction_same_as_R": "21 of 36",
+    "rho_A_with_R": 0.36
+   }
+  },
+  "pooled M1+M2 in-domain": {
+   "cmapss": {
+    "variance_explained": {
+     "source": 0.11,
+     "target": 0.065,
+     "both": 0.147
+    },
+    "rho_target_effect_vs_indomain_error": 0.0,
+    "best_sources": [
+     "FD004",
+     "FD002",
+     "FD003"
+    ],
+    "worst_sources": [
+     "FD003",
+     "FD001"
+    ],
+    "hardest_targets": [
+     "FD003",
+     "FD004"
+    ],
+    "harder_direction_same_as_R": "6 of 6",
+    "rho_A_with_R": 1.0
+   },
+   "ncmapss": {
+    "variance_explained": {
+     "source": 0.511,
+     "target": 0.228,
+     "both": 0.78
+    },
+    "rho_target_effect_vs_indomain_error": -0.73,
+    "best_sources": [
+     "DS06",
+     "DS05",
+     "DS03"
+    ],
+    "worst_sources": [
+     "DS02",
+     "DS04"
+    ],
+    "hardest_targets": [
+     "DS08c",
+     "DS01"
+    ],
+    "harder_direction_same_as_R": "36 of 36",
+    "rho_A_with_R": 1.0
+   }
+  },
+  "none (raw RMSE)": {
+   "cmapss": {
+    "variance_explained": {
+     "source": 0.17,
+     "target": 0.288,
+     "both": 0.35
+    },
+    "rho_target_effect_vs_indomain_error": 0.6,
+    "best_sources": [
+     "FD004",
+     "FD002",
+     "FD003"
+    ],
+    "worst_sources": [
+     "FD003",
+     "FD001"
+    ],
+    "hardest_targets": [
+     "FD002",
+     "FD004"
+    ],
+    "harder_direction_same_as_R": "6 of 6",
+    "rho_A_with_R": 0.77
+   },
+   "ncmapss": {
+    "variance_explained": {
+     "source": 0.413,
+     "target": 0.363,
+     "both": 0.819
+    },
+    "rho_target_effect_vs_indomain_error": 0.78,
+    "best_sources": [
+     "DS06",
+     "DS05",
+     "DS07"
+    ],
+    "worst_sources": [
+     "DS04",
+     "DS02"
+    ],
+    "hardest_targets": [
+     "DS07",
+     "DS04"
+    ],
+    "harder_direction_same_as_R": "18 of 36",
+    "rho_A_with_R": 0.27
+   }
+  }
+ },
+ "age_only": {
+  "cmapss": {
+   "variance_explained_ln_rmse_age": {
+    "source": 0.03,
+    "target": 0.791,
+    "both": 0.811
+   },
+   "variance_explained_ln_rmse_models": {
+    "source": 0.162,
+    "target": 0.256,
+    "both": 0.319
+   },
+   "harder_direction_same_as_models": "4 of 6",
+   "rho_pairs_ln_rmse": -0.12,
+   "rho_A": -0.37,
+   "note": "age-only rule is deterministic: no seeds, so H1 cannot be applied to it"
+  },
+  "ncmapss": {
+   "variance_explained_ln_rmse_age": {
+    "source": 0.244,
+    "target": 0.312,
+    "both": 0.627
+   },
+   "variance_explained_ln_rmse_models": {
+    "source": 0.422,
+    "target": 0.358,
+    "both": 0.82
+   },
+   "harder_direction_same_as_models": "17 of 36",
+   "rho_pairs_ln_rmse": 0.06,
+   "rho_A": 0.25,
+   "note": "age-only rule is deterministic: no seeds, so H1 cannot be applied to it"
+  }
+ },
+ "flag_auroc_loto": {
+  "whole life, D1-D4 (paper)": {
+   "all": 0.81,
+   "cmapss": 1.0,
+   "ncmapss": 0.38
+  },
+  "whole life, D1-D3 (no D4)": {
+   "all": 0.81,
+   "cmapss": 1.0,
+   "ncmapss": 0.38
+  },
+  "early life, D1-D4": {
+   "all": 0.79,
+   "cmapss": 1.0,
+   "ncmapss": 0.35
+  },
+  "early life, D1-D3 (no D4)": {
+   "all": 0.78,
+   "cmapss": 1.0,
+   "ncmapss": 0.32
+  },
+  "early life, D6 only": {
+   "all": 0.75,
+   "cmapss": 1.0,
+   "ncmapss": 0.55
+  }
+ },
+ "h2_loto_rho": {
+  "whole life, D1+D2+D3+D4 (paper)": {
+   "all": 0.33,
+   "cmapss": 0.91,
+   "ncmapss": 0.14
+  },
+  "whole life, D1+D2+D3 (no D4)": {
+   "all": 0.37,
+   "cmapss": 0.88,
+   "ncmapss": 0.19
+  },
+  "whole life, D2 only": {
+   "all": 0.39,
+   "cmapss": 0.62,
+   "ncmapss": 0.18
+  },
+  "early life, D1+D2+D3 (no D4)": {
+   "all": 0.29,
+   "cmapss": 0.85,
+   "ncmapss": 0.09
+  },
+  "early life, D6 only": {
+   "all": 0.33,
+   "cmapss": 0.61,
+   "ncmapss": 0.09
+  }
+ },
+ "pair_specific_bootstrap": {
+  "M1_cmapss": {
+   "stat": 0.03,
+   "null_median": 0.0,
+   "p": 0.0002
+  },
+  "M1_ncmapss": {
+   "stat": 0.131,
+   "null_median": 0.01,
+   "p": 0.0002
+  },
+  "M2_cmapss": {
+   "stat": 0.128,
+   "null_median": 0.003,
+   "p": 0.0002
+  },
+  "M2_ncmapss": {
+   "stat": 0.292,
+   "null_median": 0.037,
+   "p": 0.0002
+  },
+  "size_under_null_ncmapss_200_trials": {
+   "M1": 0.0,
+   "M2": 0.0
+  }
+ }
+}

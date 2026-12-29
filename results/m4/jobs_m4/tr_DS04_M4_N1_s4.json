@@ -1,0 +1,1 @@
+{"job": {"kind": "tr", "dom": "DS04", "seed": 4}, "info": {"chosen": "tcn64", "val_mse": {"tcn64": 0.009389, "tcn128": 0.013639, "lstm96": 0.022814}, "epochs": {"tcn64": 25, "tcn128": 39, "lstm96": 85}}, "seconds": 7.2}
